@@ -195,6 +195,80 @@ open_source: true
 <tr>
 <td>
 
+<a href="https://github.com/JonathanClintonW/aurel-property-website" title="Open AUREL Residences on GitHub">
+  <img src="https://raw.githubusercontent.com/JonathanClintonW/aurel-property-website/master/docs/images/render-golden-hour.png" width="100%" alt="AUREL Residences: a procedurally generated residential tower at golden hour beside the Marina bay, rendered in the browser" />
+</a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Archivo&weight=800&size=28&letterSpacing=-0.5px&duration=1&color=E6EDF3&vCenter=true&repeat=false&width=500&height=48&lines=AUREL+Residences" />
+  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Archivo&weight=800&size=28&letterSpacing=-0.5px&duration=1&color=0D1117&vCenter=true&repeat=false&width=500&height=48&lines=AUREL+Residences" />
+  <img src="https://readme-typing-svg.demolab.com?font=Archivo&weight=800&size=28&letterSpacing=-0.5px&duration=1&color=E6EDF3&vCenter=true&repeat=false&width=500&height=48&lines=AUREL+Residences" alt="AUREL Residences" />
+</picture>
+
+**An immersive 3D property showroom and sales website.**
+
+A residential tower you can explore like a digital twin, entirely in the browser. Orbit the building, hover any level for live availability, fly into a furnished cutaway floor plan, then walk through a residence at eye level — and book a viewing without leaving the page.
+
+- **Fully procedural 3D** — the 20-level tower, 67 furnished residences, gardens, city and bay are generated at runtime, with no third-party models, photos or HDRIs
+- **Building → floor → residence → walkthrough** — cinematic GSAP transitions with a façade cutaway, then a first-person tour with collisions, doors, lights and three interior themes
+- **A working sales flow** — filters synced with the 3D model, comparison, a mortgage calculator, validated viewing and reservation forms, SVG floor plans and generated PDF brochures
+- **Built to run anywhere** — on-demand rendering, instancing and adaptive quality presets, plus an accessible 2D fallback, reduced-motion support and shareable deep links
+
+`Next.js` `React` `TypeScript` `Three.js` `React Three Fiber` `GSAP` `Zustand` `Tailwind CSS` `zod` `pdf-lib`
+
+<details>
+<summary><b>See it in motion</b> · animated demo</summary>
+<br />
+<img src="https://raw.githubusercontent.com/JonathanClintonW/aurel-property-website/master/docs/gifs/02-floor-selection-cutaway.gif" width="100%" alt="Animation: hovering a level of the AUREL tower, then opening it as a furnished cutaway floor plan" />
+<p align="center"><sub><a href="https://github.com/JonathanClintonW/aurel-property-website/blob/master/docs/README.md" title="Every screenshot, GIF and video">Full gallery of screenshots, GIFs and videos →</a></sub></p>
+</details>
+
+<a href="https://github.com/JonathanClintonW/aurel-property-website" title="Star count on GitHub"><img src="https://img.shields.io/github/stars/JonathanClintonW/aurel-property-website?style=for-the-badge&logo=github&logoColor=white&label=Stars&labelColor=0D1117&color=00E5FF" alt="GitHub stars" /></a>
+<a href="https://github.com/JonathanClintonW/aurel-property-website/blob/master/LICENSE" title="Read the license"><img src="https://img.shields.io/github/license/JonathanClintonW/aurel-property-website?style=for-the-badge&labelColor=0D1117&color=A78BFA" alt="MIT License" /></a>
+<a href="https://github.com/JonathanClintonW/aurel-property-website/commits/master" title="See the commit history"><img src="https://img.shields.io/github/last-commit/JonathanClintonW/aurel-property-website?style=for-the-badge&labelColor=0D1117&color=FF4FD8" alt="Last commit" /></a>
+
+<sub>AUREL, its city and every price and listing are fictional demonstration data.</sub>
+
+</td>
+</tr>
+</table>
+
+<details open>
+<summary><b>How AUREL works</b> · click to collapse</summary>
+<br />
+
+```mermaid
+flowchart LR
+  LAY[("Floor-plan generator<br/>one source of truth")]
+  INV["Inventory provider<br/>/api/inventory"]
+  STORE["Zustand store<br/>state machine · URL sync"]
+  DIR["Director<br/>GSAP choreography"]
+  SCENE["3D showroom<br/>React Three Fiber"]
+  DOCS["SVG plans · PDF brochures"]
+  FB["2D browser<br/>WebGL fallback"]
+  LAY -->|areas · rooms| INV
+  LAY -->|walls · furniture · collisions| SCENE
+  LAY -->|vector plans| DOCS
+  INV -->|JSON| STORE
+  STORE -->|mode change| DIR
+  DIR -->|camera · scene tweens| SCENE
+  STORE --> FB
+  classDef source fill:#0D1117,stroke:#00E5FF,stroke-width:2px,color:#E6EDF3
+  classDef core fill:#0D1117,stroke:#A78BFA,stroke-width:2px,color:#E6EDF3
+  classDef view fill:#0D1117,stroke:#FF4FD8,stroke-width:2px,color:#E6EDF3
+  class LAY,INV source
+  class STORE,DIR core
+  class SCENE,DOCS,FB view
+```
+
+</details>
+
+<br />
+
+<table>
+<tr>
+<td>
+
 <a href="https://github.com/JonathanClintonW/claude-office-agent" title="Open Claude Agent Office on GitHub">
   <img src="https://raw.githubusercontent.com/JonathanClintonW/claude-office-agent/master/docs/assets/screenshots/office-overview.png" width="100%" alt="Claude Agent Office: a pixel-art office where simulated demo agents work at their desks, with a live session list beside it" />
 </a>
@@ -262,8 +336,10 @@ flowchart LR
 </details>
 
 <!--
-  To add another project, copy the <table> block above and replace the
-  repository name, screenshot, title, description, technologies and badge URLs.
+  To add another project, copy one of the <table> blocks above (and its
+  "How it works" panel, if wanted) and replace the repository name, screenshot,
+  title, description, technologies and badge URLs. Cards appear in file order,
+  so place the newest project first.
 -->
 
 <p align="center">
